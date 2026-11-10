@@ -1,12 +1,12 @@
 export const contact = {
   namaKantorPemasaran: "Kantor Pemasaran Solaville",
   alamat:
-    "Sola Ville, Kp. Sampora, Jayasampurna, Kec. Serang Baru, Kabupaten Bekasi, Jawa Barat 17330",
-  telepon: "+62 877-8812-0242",
-  email: "pemasaran@solaville-perumahan.id",
+    "Kp. Sampora, Jayasampurna, Kec. Serang Baru, Kabupaten Bekasi, Jawa Barat, 17330.",
+  telepon: "+62 819-9304-8492 / +62 877-8812-0242",
+  email: "perumahansolaville@gmail.com",
   jamOperasional: [
-    { hari: "Senin - Jumat", jam: "08.00 - 17.00 WIB" },
-    { hari: "Sabtu - Minggu", jam: "09.00 - 16.00 WIB" },
+    { hari: "Senin - Jumat", jam: "08.00 - 18.00 WIB" },
+    { hari: "Sabtu - Minggu", jam: "08.00 - 18.00 WIB" },
   ],
   // Koordinat titik Sola Ville di Google Maps; dipakai untuk tautan arah dan data terstruktur
   lat: -6.3874609,
