@@ -28,34 +28,26 @@ export default function SyaratKetentuanPage() {
         </div>
 
         <div>
-          <h2 className="text-xl text-fg mb-2">2. Simulasi Cicilan</h2>
+          <h2 className="text-xl text-fg mb-2">2. Pemesanan</h2>
           <p>
-            Simulasi cicilan hanya estimasi dan bukan penawaran resmi dari bank atau lembaga
-            pembiayaan. Nilai cicilan, suku bunga, dan tenor sebenarnya ditentukan oleh bank penyedia
-            KPR setelah verifikasi dan persetujuan kredit.
+            Pemesanan dilakukan lewat tim pemasaran {siteConfig.brandName}. Surat Pesanan Rumah (SPR)
+            merupakan dokumen pemesanan awal dan tidak menggantikan Perjanjian Pengikatan Jual Beli
+            (PPJB) atau Akta Jual Beli (AJB). Pemesanan baru mengikat setelah ditindaklanjuti dengan
+            dokumen dan proses resmi. Nilai cicilan, suku bunga, dan tenor ditentukan oleh bank
+            penyedia KPR setelah verifikasi dan persetujuan kredit.
           </p>
         </div>
 
         <div>
-          <h2 className="text-xl text-fg mb-2">3. Surat Pesanan Rumah (SPR)</h2>
-          <p>
-            SPR dari situs ini merupakan dokumen pemesanan awal dan tidak menggantikan Perjanjian
-            Pengikatan Jual Beli (PPJB) atau Akta Jual Beli (AJB). Pemesanan baru mengikat setelah
-            ditindaklanjuti dengan dokumen dan proses resmi sesuai mekanisme {siteConfig.brandName}.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-xl text-fg mb-2">4. Pembatasan Tanggung Jawab</h2>
+          <h2 className="text-xl text-fg mb-2">3. Pembatasan Tanggung Jawab</h2>
           <p>
             Pengembang tidak bertanggung jawab atas kerugian akibat penggunaan informasi di situs
-            ini, termasuk hasil simulasi yang dijadikan dasar keputusan finansial tanpa verifikasi
-            dengan pihak bank.
+            ini sebagai dasar keputusan finansial tanpa verifikasi dengan pihak bank.
           </p>
         </div>
 
         <div>
-          <h2 className="text-xl text-fg mb-2">5. Perubahan Ketentuan</h2>
+          <h2 className="text-xl text-fg mb-2">4. Perubahan Ketentuan</h2>
           <p>Pengembang berhak mengubah ketentuan ini sewaktu-waktu dan akan memberitahukannya melalui situs.</p>
         </div>
       </div>

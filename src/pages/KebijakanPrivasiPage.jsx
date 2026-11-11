@@ -21,10 +21,9 @@ export default function KebijakanPrivasiPage() {
         <div>
           <h2 className="text-xl text-fg mb-2">1. Data yang Dikumpulkan</h2>
           <p>
-            Situs ini dapat meminta data seperti nama pemesan saat pengunjung menggunakan simulasi
-            dan pembuatan SPR. Seluruh perhitungan dan pembuatan dokumen berjalan langsung di perangkat
-            pengunjung (browser), dan data yang diisi tidak dikirim atau disimpan ke server{" "}
-            {siteConfig.brandName}.
+            Situs ini tidak memiliki formulir dan tidak meminta data pribadi pengunjung. Data baru
+            diterima {siteConfig.brandName} bila pengunjung sendiri menghubungi lewat WhatsApp atau
+            email.
           </p>
         </div>
 

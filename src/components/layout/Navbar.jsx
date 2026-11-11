@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { NavLink, useLocation } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 import { siteConfig } from "../../data/siteConfig"
 import { IconClose, IconMenu } from "../common/icons"
 import logoMark from "../../assets/logo/logo-mark.png?format=webp&quality=85"
@@ -11,8 +11,6 @@ const NAV_LINKS = [
   { to: "/tentang", label: "Tentang" },
   { to: "/unit", label: "Unit" },
   { to: "/galeri", label: "Galeri" },
-  // /spr adalah langkah lanjutan dari simulasi, jadi menu "Simulasi" tetap menandai posisi pengguna
-  { to: "/simulasi", label: "Simulasi", alsoActiveOn: ["/spr", "/selesai"] },
   { to: "/kontak", label: "Kontak" },
 ]
 
@@ -28,9 +26,6 @@ function linkClass({ isActive }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
-  const linkStateClass = (link) => (state) =>
-    linkClass({ isActive: state.isActive || Boolean(link.alsoActiveOn?.includes(pathname)) })
 
   return (
     <header className="bg-base">
@@ -49,7 +44,7 @@ export default function Navbar() {
 
         <nav className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkStateClass(link)}>
+            <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
             </NavLink>
           ))}
@@ -75,7 +70,7 @@ export default function Navbar() {
             <NavLink
               key={link.to}
               to={link.to}
-              className={linkStateClass(link)}
+              className={linkClass}
               onClick={() => setOpen(false)}
             >
               {link.label}

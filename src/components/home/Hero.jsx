@@ -35,10 +35,10 @@ export default function Hero() {
             Lihat {units[0].nama}
           </Link>
           <Link
-            to="/simulasi"
+            to="/kontak"
             className="rounded-xl bg-fg/5 px-6 py-3 text-fg transition-colors hover:bg-fg/10"
           >
-            Hitung Cicilan
+            Lihat Lokasi
           </Link>
         </div>
         <p

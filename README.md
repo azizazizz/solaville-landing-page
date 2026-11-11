@@ -22,18 +22,17 @@ vercel.json              Konfigurasi hosting Vercel (lihat Hosting)
 design/                  Master desain (logo resolusi tinggi). Tidak dipakai langsung oleh situs
 src/
   assets/
-    logo/                Logo yang dipakai situs (navbar, footer, PDF)
+    logo/                Logo yang dipakai situs (navbar, footer)
     images/{hero,keunggulan,unit,galeri}/   Gambar properti (lihat Mengganti Foto)
   components/
     common/              Dipakai banyak halaman: Reveal, SectionHeading, icons, placeholder gambar
     layout/              Navbar, Footer, ThemeToggle, FloatingWhatsapp, ScrollToTop
-    home/ unit/ galeri/ kontak/ simulasi/   Komponen khusus per fitur
+    home/ unit/ galeri/ kontak/   Komponen khusus per fitur
   data/                  Seluruh konten (unit, perusahaan, galeri, kontak, nomor WhatsApp) + seo.js dan faq.js
   hooks/                 Hook yang dipakai ulang
   layouts/               Kerangka halaman (MainLayout)
   pages/                 Satu berkas per rute
-  utils/                 Fungsi murni dan penyimpanan alur: currency, loan, images, sprDocument (PDF),
-                         sprValidation, sprDraft, simulationStore, theme
+  utils/                 Fungsi murni: images, theme
   index.css              Token warna (@theme), mode gelap, dan animasi
 ```
 
@@ -41,7 +40,7 @@ src/
 
 Konten ada di `src/data/*.js` dan bisa diganti tanpa menyentuh komponen:
 
-- `siteConfig.js`: nama brand, tagline, nomor WhatsApp (nilai sekarang masih contoh), dan nilai awal booking fee di form SPR
+- `siteConfig.js`: nama brand, tagline, nomor WhatsApp, dan label booking
 - `company.js`: profil, keunggulan, nama developer
 - `units.js`: tipe unit, harga, spesifikasi, dan denah (gambar denah ada di `src/assets/images/unit/`, bisa diperbesar di detail unit)
 - `contact.js`: alamat, telepon, email, peta
@@ -92,15 +91,13 @@ HTML itu di-hydrate seperti biasa.
   (`scripts/prerender.mjs`), jadi teksnya tidak bisa berbeda.
 - **Menambah halaman baru:** tambahkan `<Route>` di `src/AppRoutes.jsx` **dan** entri di `routes` pada `seo.js`.
   Build gagal bila salah satunya terlupa. Judul maksimal 60 karakter, deskripsi maksimal 155.
-- **Mode rute:** `full` (isi diprerender; untuk halaman konten) atau `shell` (hanya `<head>`; untuk halaman yang membaca
-  sessionStorage seperti `/simulasi`, `/spr`, `/selesai`). Rute `noindex` tidak masuk sitemap.
+- **Mode rute:** `full` (isi diprerender; untuk halaman konten) atau `shell` (hanya `<head>`; untuk halaman yang
+  bergantung pada data di browser, saat ini belum ada). Rute `noindex` tidak masuk sitemap.
 - **Build akan gagal** bila ada judul atau deskripsi kepanjangan, H1 ganda, JSON-LD rusak, aset yang dirujuk HTML tidak ada,
   atau data contoh (WhatsApp, telepon, email) bocor ke data terstruktur dan llms.txt.
 - **Data contoh tidak dipublikasikan ke mesin pencari.** Telepon dan email masuk ke JSON-LD dan llms.txt hanya bila
-  `contact.diverifikasi.telepon` / `.email` bernilai `true`, 
-  Ubah setelah data asli dipasang.
-- **Harga tidak tampil di halaman pemasaran** dan tidak masuk data terstruktur. Di Simulasi harga diisi sendiri oleh
-  pengunjung (tanpa harga bawaan); tenor yang tersedia 15, 20, dan 25 tahun (`TENOR_OPTIONS` di `utils/loan.js`).
+  `contact.diverifikasi.telepon` / `.email` bernilai `true`. Ubah setelah data asli dipasang.
+- **Harga tidak tampil di halaman pemasaran** dan tidak masuk data terstruktur.
 - **Kebijakan crawler AI** ada di `seo.js` (`BOT_PENCARIAN_AI` diizinkan, `BOT_PELATIHAN_AI` diblokir) dan menjadi `robots.txt`.
   robots.txt hanya imbauan, bukan penghalang teknis.
 - **Gambar pratinjau sosial:** `public/og-solaville.jpg`, dibuat dari `scripts/og-image.html` (petunjuk di dalam berkasnya).
@@ -122,10 +119,11 @@ Pengalihan `www` ke domain utama diatur di pengaturan domain Vercel. Bila pindah
 (Netlify: `public/_redirects` berisi `/* /index.html 200`; Nginx: `try_files $uri $uri.html /index.html;`).
 Perilaku `cleanUrls` hanya bisa diuji sebenarnya di Preview Deployment Vercel (push ke branch), jadi uji di sana sebelum merge.
 
-## Alur Pemesanan
+## Pemesanan
 
-`/simulasi` (hitung cicilan) → `/spr` (data pemesanan, membuat PDF) → `/selesai`.
-Hasil simulasi disimpan di sessionStorage. Data pribadi pemesan hanya ada di memori dan tidak ditulis ke storage browser.
+Landing page tidak memiliki formulir. Tombol pemesanan mengarah ke WhatsApp tim pemasaran. Simulasi cicilan dan
+pembuatan Surat Pesanan Rumah (SPR) sudah dipindah ke aplikasi privat terpisah untuk admin perumahan
+(folder `spr-solaville`, di luar repo ini). Kodenya sebelum dipindah masih ada di riwayat Git.
 
 ## Catatan
 

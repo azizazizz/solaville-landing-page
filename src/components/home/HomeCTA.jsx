@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom"
 import { buildWaLink } from "../../data/siteConfig"
 import { IconWhatsapp } from "../common/icons"
 import Reveal from "../common/Reveal"
@@ -10,23 +9,15 @@ export default function HomeCTA() {
         <div>
           <h2 className="text-3xl font-display">Unit terbatas. Siap booking?</h2>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to="/simulasi"
-            className="rounded-xl bg-gold px-6 py-3 text-night transition-colors hover:bg-gold-soft"
-          >
-            Simulasi Pembelian
-          </Link>
-          <a
-            href={buildWaLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl bg-on-night/10 px-6 py-3 text-on-night transition-colors hover:bg-on-night/20"
-          >
-            <IconWhatsapp className="w-5 h-5" />
-            Hubungi via WhatsApp
-          </a>
-        </div>
+        <a
+          href={buildWaLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-fit items-center gap-2 rounded-xl bg-gold px-6 py-3 text-night transition-colors hover:bg-gold-soft"
+        >
+          <IconWhatsapp className="w-5 h-5" />
+          Hubungi via WhatsApp
+        </a>
       </Reveal>
     </section>
   )

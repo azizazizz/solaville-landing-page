@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom"
 import { company } from "../../data/company"
-import { siteConfig } from "../../data/siteConfig"
-import { IconCctv, IconCheck, IconGate, IconRoad, IconSecurity } from "../common/icons"
+import { buildWaLink, siteConfig } from "../../data/siteConfig"
+import { IconCctv, IconCheck, IconGate, IconRoad, IconSecurity, IconWhatsapp } from "../common/icons"
 import Reveal from "../common/Reveal"
 
 // Kunci ikon di data/company.js dipetakan di sini; berkas data tidak boleh mengimpor React
@@ -42,12 +41,15 @@ export default function PromoBand() {
               <span className="text-sm leading-none">DP</span>
               <span className="text-3xl leading-none">{promo.dp}</span>
             </span>
-            <Link
-              to="/simulasi"
-              className="rounded-xl bg-gold px-6 py-3 text-night transition-colors hover:bg-gold-soft"
+            <a
+              href={buildWaLink("Halo Solaville, saya ingin booking unit.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-xl bg-gold px-6 py-3 text-night transition-colors hover:bg-gold-soft"
             >
-              Hitung Cicilan
-            </Link>
+              <IconWhatsapp className="w-5 h-5" />
+              Booking via WhatsApp
+            </a>
           </div>
         </div>
 

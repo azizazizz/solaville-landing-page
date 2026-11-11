@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import Lightbox from "yet-another-react-lightbox"
 import Zoom from "yet-another-react-lightbox/plugins/zoom"
 import "yet-another-react-lightbox/styles.css"
@@ -8,11 +7,10 @@ import { getImage } from "../../utils/images"
 import ImageNote from "../common/ImageNote"
 import Photo from "../common/Photo"
 import Reveal from "../common/Reveal"
-import { IconArea, IconBath, IconBed, IconClose } from "../common/icons"
+import { IconArea, IconBath, IconBed, IconClose, IconWhatsapp } from "../common/icons"
 import UnitCard from "./UnitCard"
 
 export default function UnitList({ units, initialSelectedId }) {
-  const navigate = useNavigate()
   const [selectedId, setSelectedId] = useState(initialSelectedId || null)
   const [denahOpen, setDenahOpen] = useState(false)
 
@@ -31,14 +29,6 @@ export default function UnitList({ units, initialSelectedId }) {
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [selectedUnit, denahOpen])
-
-  function handleSimulasikan(unit) {
-    navigate("/simulasi", { state: { unitId: unit.id } })
-  }
-
-  function handlePesan(unit) {
-    navigate("/simulasi", { state: { unitId: unit.id } })
-  }
 
   return (
     <>
@@ -170,22 +160,15 @@ export default function UnitList({ units, initialSelectedId }) {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => handlePesan(selectedUnit)}
-                  className="rounded-xl bg-primary px-6 py-3 text-on-primary transition-colors hover:bg-primary-dark"
-                >
-                  Pesan Unit Ini
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSimulasikan(selectedUnit)}
-                  className="rounded-xl bg-fg/5 px-6 py-3 text-fg transition-colors hover:bg-fg/10"
-                >
-                  Simulasikan Cicilan Tipe Ini
-                </button>
-              </div>
+              <a
+                href={buildWaLink(`Halo Solaville, saya ingin memesan ${selectedUnit.nama}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-fit items-center gap-2 rounded-xl bg-primary px-6 py-3 text-on-primary transition-colors hover:bg-primary-dark"
+              >
+                <IconWhatsapp className="w-5 h-5" />
+                Pesan lewat WhatsApp
+              </a>
             </div>
           </div>
         </div>

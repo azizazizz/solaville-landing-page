@@ -27,7 +27,6 @@ export default function Footer() {
           <Link to="/tentang" className="hover:text-on-night">Tentang Kami</Link>
           <Link to="/unit" className="hover:text-on-night">Tipe Unit</Link>
           <Link to="/galeri" className="hover:text-on-night">Galeri</Link>
-          <Link to="/simulasi" className="hover:text-on-night">Simulasi Pembelian</Link>
           <Link to="/kontak" className="hover:text-on-night">Kontak</Link>
         </div>
 

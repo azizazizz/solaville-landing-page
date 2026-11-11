@@ -29,7 +29,7 @@
   /* Khusus validasi form (adaptif, lihat blok .dark di bawah) */
   --color-danger: #b83232;
 
-  /* Token tetap: panel yang memang harus selalu gelap (footer, overlay modal, tombol SPR) */
+  /* Token tetap: panel yang memang harus selalu gelap (footer, overlay modal) */
   --color-night: #0f2e20;
   --color-night-soft: #174230;
   --color-on-night: #f6f3e8;

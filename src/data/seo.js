@@ -20,7 +20,8 @@ export const OG_IMAGE = {
 }
 
 // mode: full   = HTML prerender lengkap (isi halaman ada di HTML)
-//       shell  = hanya <head>, isi dibuat di browser (halaman yang membaca sessionStorage)
+//       shell  = hanya <head>, isi dibuat di browser (untuk halaman yang bergantung pada data di browser;
+//                saat ini tidak ada rute yang memakainya)
 // noindex: tidak boleh diindeks; sitemap: masuk sitemap.xml
 export const routes = {
   "/": {
@@ -78,28 +79,6 @@ export const routes = {
     noindex: true,
     title: "Kebijakan Privasi | Solaville",
     description: "Kebijakan privasi situs perumahan Solaville: data apa yang diproses dan bagaimana digunakan.",
-  },
-  // Halaman alur pemesanan: membaca sessionStorage saat render, jadi hanya <head> yang diprerender
-  "/simulasi": {
-    mode: "shell",
-    nama: "Simulasi",
-    noindex: true,
-    title: "Simulasi Cicilan Rumah | Solaville",
-    description: "Hitung estimasi cicilan rumah Solaville dengan metode anuitas tanpa uang muka.",
-  },
-  "/spr": {
-    mode: "shell",
-    nama: "Data Pemesanan",
-    noindex: true,
-    title: "Data Pemesanan SPR | Solaville",
-    description: "Lengkapi data pemesanan untuk membuat Surat Pesanan Rumah (SPR) perumahan Solaville.",
-  },
-  "/selesai": {
-    mode: "shell",
-    nama: "Selesai",
-    noindex: true,
-    title: "Pemesanan Selesai | Solaville",
-    description: "Surat Pesanan Rumah (SPR) dan simulasi cicilan Solaville telah dibuat.",
   },
 }
 

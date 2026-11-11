@@ -20,7 +20,6 @@ export const faq = [
     id: "dp",
     pertanyaan: "Berapa DP dan biaya booking di Solaville?",
     jawaban: `DP ${promo.dp}. Cukup booking ${siteConfig.bookingLabel} untuk langsung memilih unit. Syarat dan ketentuan berlaku, termasuk persetujuan pembiayaan dari bank.`,
-    tautan: { teks: "Hitung cicilan", ke: "/simulasi" },
   },
   {
     id: "gratis",
@@ -59,14 +58,13 @@ export const faq = [
     id: "memesan",
     pertanyaan: "Bagaimana cara memesan unit?",
     jawaban:
-      "Hitung cicilan di halaman Simulasi, isi data pemesanan untuk membuat Surat Pesanan Rumah (SPR) dalam bentuk PDF, lalu hubungi tim pemasaran lewat WhatsApp.",
-    tautan: { teks: "Buka simulasi", ke: "/simulasi" },
+      "Hubungi tim pemasaran lewat WhatsApp atau datang langsung ke lokasi. Tim pemasaran membantu memilih unit dan menyiapkan Surat Pesanan Rumah (SPR).",
+    tautan: { teks: "Hubungi tim pemasaran", ke: "/kontak" },
   },
   {
     id: "harga",
     pertanyaan: "Berapa harganya, dan bisakah dengan KPR?",
     jawaban:
-      "Harga disampaikan langsung oleh tim pemasaran. Biaya proses KPR gratis, sedangkan besaran cicilan dan persetujuan pembiayaan mengikuti kebijakan bank. Isi harganya di halaman Simulasi untuk memperkirakan cicilan dengan tenor 15, 20, atau 25 tahun.",
-    tautan: { teks: "Hitung estimasi cicilan", ke: "/simulasi" },
+      "Harga disampaikan langsung oleh tim pemasaran. Biaya proses KPR gratis, sedangkan besaran cicilan dan persetujuan pembiayaan mengikuti kebijakan bank.",
   },
 ]
