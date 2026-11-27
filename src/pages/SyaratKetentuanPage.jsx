@@ -3,11 +3,6 @@ import { siteConfig } from "../data/siteConfig"
 export default function SyaratKetentuanPage() {
   return (
     <section className="max-w-3xl mx-auto px-5 py-16">
-      <div className="mb-10 rounded-2xl bg-base-alt px-5 py-4 text-sm text-fg-soft">
-        Teks pada halaman ini masih placeholder dan belum ditinjau notaris atau legal. Wajib direview dan
-        disesuaikan sebelum situs digunakan secara resmi.
-      </div>
-
       <h1 className="text-3xl text-fg mb-6">Syarat dan Ketentuan</h1>
 
       <div className="flex flex-col gap-6 text-fg-soft leading-relaxed">

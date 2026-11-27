@@ -4,12 +4,6 @@ import { contact } from "../data/contact"
 export default function KebijakanPrivasiPage() {
   return (
     <section className="max-w-3xl mx-auto px-5 py-16">
-      <div className="mb-10 rounded-2xl bg-base-alt px-5 py-4 text-sm text-fg-soft">
-        Teks pada halaman ini masih placeholder dan belum ditinjau notaris atau legal. Wajib disesuaikan
-        dengan Undang-Undang Pelindungan Data Pribadi (UU PDP) dan kebijakan internal {siteConfig.brandName}{" "}
-        sebelum situs digunakan secara resmi.
-      </div>
-
       <h1 className="text-3xl text-fg mb-6">Kebijakan Privasi</h1>
 
       <div className="flex flex-col gap-6 text-fg-soft leading-relaxed">

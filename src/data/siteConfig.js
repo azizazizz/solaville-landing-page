@@ -6,7 +6,7 @@ export const siteConfig = {
   // Program "cukup booking Rp3 juta"
   bookingLabel: `Rp${BOOKING_FEE / 1000000} juta`,
   // Format internasional tanpa tanda + atau spasi (+62 877-8812-0242)
-  waNumber: "6287788120242",
+  waNumber: "6281993048492",
   waMessageTemplate:
     "Halo Solaville, saya tertarik dengan informasi perumahan dan ingin bertanya lebih lanjut.",
 }
